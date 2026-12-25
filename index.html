@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Royal Ludo</title>
+<style>
+body{background:#17130e;color:gold;text-align:center;font-family:Arial}
+h1{margin:25px}
+#board{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:340px;margin:25px auto}
+.cell{height:55px;background:#eee;border-radius:7px;color:#222;display:grid;place-items:center;font-size:22px}
+button{padding:14px 25px;background:gold;border:0;border-radius:9px;font-weight:bold}
+#msg{color:white;margin:20px}
+</style>
+</head>
+<body>
+<h1>♛ ROYAL LUDO</h1>
+<p>RED 🔴 vs BLUE 🔵</p>
+<div id="msg">Red ki baari</div>
+<div id="board"></div>
+<button onclick="play()">🎲 ROLL DICE</button>
+<script>
+let p=[-1,-1],turn=0,finished=false;
+const b=document.querySelector("#board");
+function draw(){
+ b.innerHTML="";
+ for(let i=0;i<25;i++){
+ let c=document.createElement("div");
+ c.className="cell";
+ if(p[0]===i)c.innerHTML="🔴";
+ if(p[1]===i)c.innerHTML="🔵";
+ b.appendChild(c);
+ }
+}
+function play(){
+ if(finished)return;
+ let d=Math.ceil(Math.random()*6);
+ let name=turn?"Blue":"Red";
+ if(p[turn]<0){
+ if(d===6)p[turn]=0;
+ else{
+ document.querySelector("#msg").innerText=name+" rolled "+d+". Need 6!";
+ turn=1-turn;return;
+ }
+ }else{
+ if(p[turn]+d<=20)p[turn]+=d;
+ else{
+ document.querySelector("#msg").innerText="Exact roll needed!";
+ turn=1-turn;return;
+ }
+ }
+ draw();
+ if(p[turn]===20){
+ document.querySelector("#msg").innerText=name+" WINS! 🏆";
+ finished=true;return;
+ }
+ document.querySelector("#msg").innerText=name+" rolled "+d;
+ turn=1-turn;
+ document.querySelector("#msg").innerText+=(turn?" | Blue":" | Red")+" ki baari";
+}
+draw();
+</script>
+</body>
+</html>
